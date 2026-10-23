@@ -1,25 +1,36 @@
 package org.example.entities;
 
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.UUID;
 
 @Getter
 @Setter
 @ToString
 @Builder
 @EqualsAndHashCode
-
+@Entity
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "cosmetics")
 public class Cosmetic implements Comparable<Cosmetic>, Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
+    @Id
+    @Builder.Default
+    @ToString.Exclude
+    private UUID id = UUID.randomUUID();
     private String name;
     private double price;
     private int volume;
 
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
+    @ManyToOne
+    @JoinColumn(name = "brands_id")
     private Brand brand;
 
     @Override
