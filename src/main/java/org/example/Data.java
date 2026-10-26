@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Data {
-    public static List<Brand> create(){
+    public static List<Brand> createBrands(){
         List<Brand> brands = new ArrayList<>();
 
         Brand kikoMilano = Brand.builder()
@@ -33,6 +33,17 @@ public class Data {
                 .foundedYear(2017)
                 .country("United States")
                 .build();
+
+        brands.add(kikoMilano);
+        brands.add(inglot);
+        brands.add(rareBeauty);
+        brands.add(fentyBeauty);
+
+        return brands;
+    }
+
+    public static List<Cosmetic> createCosmetics(){
+        List<Cosmetic> cosmetics = new ArrayList<>();
 
         Cosmetic doubleTouch = Cosmetic.builder()
                 .name("Unlimited Double Touch")
@@ -100,26 +111,38 @@ public class Data {
                 .volume(100)
                 .build();
 
-        kikoMilano.addCosmetic(doubleTouch);
-        kikoMilano.addCosmetic(hydraLipgloss);
+        cosmetics.add(doubleTouch);
+        cosmetics.add(hydraLipgloss);
+        cosmetics.add(eyelinerGel);
+        cosmetics.add(duraline);
+        cosmetics.add(creamyLine);
+        cosmetics.add(liquidBlush);
+        cosmetics.add(lightHighlighter);
+        cosmetics.add(lipButter);
+        cosmetics.add(glossBomb);
+        cosmetics.add(blurringSkinTint);
+        cosmetics.add(youMist);
 
-        inglot.addCosmetic(eyelinerGel);
-        inglot.addCosmetic(duraline);
-        inglot.addCosmetic(creamyLine);
-
-        rareBeauty.addCosmetic(liquidBlush);
-        rareBeauty.addCosmetic(lightHighlighter);
-        rareBeauty.addCosmetic(lipButter);
-
-        fentyBeauty.addCosmetic(glossBomb);
-        fentyBeauty.addCosmetic(blurringSkinTint);
-        fentyBeauty.addCosmetic(youMist);
-
-        brands.add(kikoMilano);
-        brands.add(inglot);
-        brands.add(rareBeauty);
-        brands.add(fentyBeauty);
-
-        return brands;
+        return cosmetics;
     }
+
+    public static List<Cosmetic> addBrandsToCosmetics(List<Cosmetic> cosmetics, List<Brand> brands){
+        brands.get(0).addCosmetic(cosmetics.get(0));
+        brands.get(0).addCosmetic(cosmetics.get(1));
+
+        brands.get(1).addCosmetic(cosmetics.get(2));
+        brands.get(1).addCosmetic(cosmetics.get(3));
+        brands.get(1).addCosmetic(cosmetics.get(4));
+
+        brands.get(2).addCosmetic(cosmetics.get(5));
+        brands.get(2).addCosmetic(cosmetics.get(6));
+        brands.get(2).addCosmetic(cosmetics.get(7));
+
+        brands.get(3).addCosmetic(cosmetics.get(8));
+        brands.get(3).addCosmetic(cosmetics.get(9));
+        brands.get(3).addCosmetic(cosmetics.get(10));
+
+        return cosmetics;
+    }
+
 }
