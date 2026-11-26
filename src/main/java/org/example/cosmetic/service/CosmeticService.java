@@ -1,8 +1,8 @@
-package org.example.services;
+package org.example.cosmetic.service;
 
-import org.example.entities.Brand;
-import org.example.entities.Cosmetic;
-import org.example.repositories.CosmeticRepository;
+import org.example.brand.entity.Brand;
+import org.example.cosmetic.entity.Cosmetic;
+import org.example.cosmetic.repository.CosmeticRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

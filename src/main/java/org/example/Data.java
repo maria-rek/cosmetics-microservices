@@ -1,7 +1,7 @@
 package org.example;
 
-import org.example.entities.Brand;
-import org.example.entities.Cosmetic;
+import org.example.brand.entity.Brand;
+import org.example.cosmetic.entity.Cosmetic;
 
 import java.util.ArrayList;
 import java.util.List;

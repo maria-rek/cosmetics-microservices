@@ -1,10 +1,10 @@
 package org.example;
 
 import jakarta.annotation.PostConstruct;
-import org.example.entities.Brand;
-import org.example.entities.Cosmetic;
-import org.example.services.BrandService;
-import org.example.services.CosmeticService;
+import org.example.brand.entity.Brand;
+import org.example.cosmetic.entity.Cosmetic;
+import org.example.brand.service.BrandService;
+import org.example.cosmetic.service.CosmeticService;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

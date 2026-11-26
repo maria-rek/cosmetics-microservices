@@ -1,6 +1,6 @@
-package org.example.repositories;
+package org.example.brand.repository;
 
-import org.example.entities.Brand;
+import org.example.brand.entity.Brand;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

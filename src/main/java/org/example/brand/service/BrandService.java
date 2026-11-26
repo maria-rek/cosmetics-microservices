@@ -1,7 +1,7 @@
-package org.example.services;
+package org.example.brand.service;
 
-import org.example.entities.Brand;
-import org.example.repositories.BrandRepository;
+import org.example.brand.entity.Brand;
+import org.example.brand.repository.BrandRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

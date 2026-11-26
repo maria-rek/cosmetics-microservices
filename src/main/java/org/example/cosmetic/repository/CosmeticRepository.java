@@ -1,7 +1,7 @@
-package org.example.repositories;
+package org.example.cosmetic.repository;
 
-import org.example.entities.Brand;
-import org.example.entities.Cosmetic;
+import org.example.brand.entity.Brand;
+import org.example.cosmetic.entity.Cosmetic;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

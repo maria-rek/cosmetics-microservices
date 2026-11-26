@@ -1,4 +1,4 @@
-package org.example.entities;
+package org.example.brand.entity;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -8,6 +8,7 @@ import java.util.UUID;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.example.cosmetic.entity.Cosmetic;
 
 @Getter
 @Setter
