@@ -33,7 +33,7 @@ public class Brand implements Comparable<Brand>, Serializable {
     @Builder.Default
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
-    @OneToMany(mappedBy = "brand", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "brand", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Cosmetic> cosmetics = new ArrayList<>();
 
     public void addCosmetic(Cosmetic cosmetic){
