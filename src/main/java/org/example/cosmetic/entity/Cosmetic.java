@@ -1,7 +1,8 @@
-package org.example.entities;
+package org.example.cosmetic.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.example.brand.entity.Brand;
 
 import java.io.Serial;
 import java.io.Serializable;
