@@ -4,6 +4,9 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+
+import jakarta.persistence.*;
 import lombok.*;
 
 @Getter
@@ -11,10 +14,17 @@ import lombok.*;
 @ToString
 @Builder
 @EqualsAndHashCode
-
+@Entity
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "brands")
 public class Brand implements Comparable<Brand>, Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
+    @Id
+    @Builder.Default
+    @ToString.Exclude
+    private UUID id = UUID.randomUUID();
     private String name;
     private int foundedYear;
     private String country;
@@ -22,6 +32,7 @@ public class Brand implements Comparable<Brand>, Serializable {
     @Builder.Default
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
+    @OneToMany(mappedBy = "brand", fetch = FetchType.LAZY)
     private List<Cosmetic> cosmetics = new ArrayList<>();
 
     public void addCosmetic(Cosmetic cosmetic){
