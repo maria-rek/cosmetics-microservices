@@ -7,6 +7,7 @@
 @fentybeauty_id = db73b192-140a-4150-b162-ea26017c3c37
 @inglot_id = d429cad9-6073-4b6d-9aed-07a67450f415
 @rarebeauty_id = 8f92aaee-09c0-43b7-a24f-9a0d175b8501
+@maybelline_id = a18ef792-6df5-4d33-8c41-e4c34d38c3c0
 
 @doubletouch_id = 528a7286-7e17-458c-98bb-4bc211fbfc90
 @hydralipgloss_id = 4cbc0162-19bf-4479-b449-6869f8acb5d4
@@ -139,3 +140,16 @@ Content-Type: application/json
   "price": -10.00,
   "volume": -70
 }
+
+### Dodanie marki gdy cosmetic-service nie działa
+PUT {{host}}/api/brands/{{maybelline_id}}
+Content-Type: application/json
+
+{
+  "name": "Maybelline",
+  "foundedYear": 1915,
+  "country": "United States"
+}
+
+### Wyświetl marke dodaną gdy cosmetic-service nie działał
+GET {{host}}/api/brands/{{maybelline_id}}

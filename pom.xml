@@ -14,5 +14,6 @@
 	<modules>
 		<module>brand-service</module>
 		<module>cosmetic-service</module>
+		<module>gateway</module>
 	</modules>
 </project>
