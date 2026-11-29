@@ -1,0 +1,40 @@
+@if (id) {
+  <h2>Edit brand</h2>
+} @else {
+  <h2>New brand</h2>
+}
+
+@if (loadError) {
+  <p class="error">{{ loadError }}</p>
+  <a routerLink="/brands">Back to brands</a>
+} @else {
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <form #brandForm="ngForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label for="name">Name</label>
+      <input id="name" name="name" [(ngModel)]="brand.name" required />
+    </div>
+    <div>
+      <label for="foundedYear">Founded year</label>
+      <input
+        id="foundedYear"
+        name="foundedYear"
+        type="number"
+        [(ngModel)]="brand.foundedYear"
+        required
+        min="0"
+        max="2026"
+      />
+    </div>
+    <div>
+      <label for="country">Country</label>
+      <input id="country" name="country" [(ngModel)]="brand.country" required />
+    </div>
+
+    <button type="submit" [disabled]="brandForm.invalid || saving">Save</button>
+    <a routerLink="/brands">Cancel</a>
+  </form>
+}

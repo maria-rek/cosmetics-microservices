@@ -1,0 +1,35 @@
+<h2>Brands</h2>
+
+@if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+}
+
+<a routerLink="/brands/new">Add brand</a>
+
+@if (brands) {
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (brand of brands.brands; track brand.id) {
+        <tr>
+          <td>
+            <a [routerLink]="['/brands', brand.id]">{{ brand.name }}</a>
+          </td>
+          <td>
+            <a [routerLink]="['/brands', brand.id, 'edit']">Edit</a>
+            <button (click)="onDelete(brand.id, brand.name)">Delete</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="2">No brands</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

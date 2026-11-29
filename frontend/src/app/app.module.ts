@@ -4,15 +4,25 @@ import {
   provideZoneChangeDetection,
 } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
+import { provideHttpClient } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { App } from './app.component';
+import { BrandListComponent } from './component/brand-list/brand-list.component';
+import { BrandFormComponent } from './component/brand-form/brand-form.component';
+import { BrandDetailsComponent } from './component/brand-details/brand-details.component';
+import { BrandService } from './service/brand.service';
+import { CosmeticService } from './service/cosmetic.service';
 
 @NgModule({
-  declarations: [App],
-  imports: [BrowserModule, AppRoutingModule],
+  declarations: [App, BrandListComponent, BrandFormComponent, BrandDetailsComponent],
+  imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
+    provideHttpClient(),
+    BrandService,
+    CosmeticService,
   ],
   bootstrap: [App],
 })
