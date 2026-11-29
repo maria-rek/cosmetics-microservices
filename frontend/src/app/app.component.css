@@ -1,0 +1,28 @@
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  padding: 12px 24px;
+  background-color: #9c4f6b;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 22px;
+  color: #ffffff;
+}
+
+header a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+header a:hover {
+  text-decoration: underline;
+}
+
+section {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 8px 24px 24px;
+}
