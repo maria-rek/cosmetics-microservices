@@ -1,0 +1,32 @@
+@if (loadError) {
+  <p class="error">{{ loadError }}</p>
+}
+
+@if (cosmetic) {
+  <h2>{{ cosmetic.name }}</h2>
+
+  <table>
+    <tbody>
+      <tr>
+        <th>Name</th>
+        <td>{{ cosmetic.name }}</td>
+      </tr>
+      <tr>
+        <th>Price</th>
+        <td>{{ cosmetic.price }}</td>
+      </tr>
+      <tr>
+        <th>Volume</th>
+        <td>{{ cosmetic.volume }}</td>
+      </tr>
+      <tr>
+        <th>Brand</th>
+        <td>{{ cosmetic.brand.name }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <a [routerLink]="['/brands', brandId, 'cosmetics', cosmetic.id, 'edit']">Edit cosmetic</a>
+}
+
+<a [routerLink]="['/brands', brandId]">Back to brand</a>

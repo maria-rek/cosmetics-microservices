@@ -1,0 +1,64 @@
+@if (loadError) {
+  <p class="error">{{ loadError }}</p>
+}
+
+@if (brand) {
+  <h2>{{ brand.name }}</h2>
+
+  <table>
+    <tbody>
+      <tr>
+        <th>Name</th>
+        <td>{{ brand.name }}</td>
+      </tr>
+      <tr>
+        <th>Founded year</th>
+        <td>{{ brand.foundedYear }}</td>
+      </tr>
+      <tr>
+        <th>Country</th>
+        <td>{{ brand.country }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <a [routerLink]="['/brands', brand.id, 'edit']">Edit brand</a>
+
+  <h3>Cosmetics</h3>
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <a [routerLink]="['/brands', id, 'cosmetics', 'new']">Add cosmetic</a>
+
+  @if (cosmetics) {
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (cosmetic of cosmetics.cosmetics; track cosmetic.id) {
+          <tr>
+            <td>
+              <a [routerLink]="['/brands', id, 'cosmetics', cosmetic.id]">{{ cosmetic.name }}</a>
+            </td>
+            <td>
+              <a [routerLink]="['/brands', id, 'cosmetics', cosmetic.id, 'edit']">Edit</a>
+              <button (click)="onDelete(cosmetic.id, cosmetic.name)">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="2">No cosmetics</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+}
+
+<a routerLink="/brands">Back to brands</a>
