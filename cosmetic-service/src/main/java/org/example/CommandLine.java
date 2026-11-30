@@ -5,12 +5,14 @@ import org.example.cosmetic.entity.Cosmetic;
 import org.example.brand.service.BrandService;
 import org.example.cosmetic.service.CosmeticService;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Scanner;
 
 @Component
+@ConditionalOnProperty(name = "commandline.enabled", havingValue = "true", matchIfMissing = true)
 public class CommandLine implements CommandLineRunner {
 
     private final BrandService brandService;

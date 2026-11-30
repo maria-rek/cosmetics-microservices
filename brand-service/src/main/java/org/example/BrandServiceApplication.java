@@ -5,6 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.beans.factory.annotation.Value;
 
 @SpringBootApplication
 public class BrandServiceApplication {
@@ -14,9 +15,9 @@ public class BrandServiceApplication {
 	}
 
 	@Bean
-	public RestTemplate restTemplate() {
+	public RestTemplate restTemplate(@Value("${cosmetics.url}") String cosmeticsUrl) {
 		return new RestTemplateBuilder()
-				.rootUri("http://localhost:8082")
+				.rootUri(cosmeticsUrl)
 				.build();
 	}
 
