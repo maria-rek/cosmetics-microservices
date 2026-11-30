@@ -1,0 +1,41 @@
+package org.example.brand.controller;
+
+import jakarta.validation.Valid;
+import org.example.brand.dto.PutBrandRequest;
+import org.example.brand.entity.Brand;
+import org.example.brand.mapper.BrandDtoMapper;
+import org.example.brand.service.BrandService;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.Optional;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/brands")
+public class BrandController {
+    private final BrandService brandService;
+    private final BrandDtoMapper brandDtoMapper;
+
+    public BrandController(BrandService brandService, BrandDtoMapper brandDtoMapper) {
+        this.brandService = brandService;
+        this.brandDtoMapper = brandDtoMapper;
+    }
+
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void addBrand(@PathVariable UUID id, @Valid @RequestBody PutBrandRequest request){
+        brandService.save(brandDtoMapper.toEntity(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void removeBrand(@PathVariable UUID id){
+        Optional<Brand> brand = brandService.findById(id);
+        if(brand.isEmpty()){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Brand not found");
+        }
+        brandService.delete(brand.get());
+    }
+}
