@@ -1,0 +1,94 @@
+version: '3'
+
+services:
+  brand-db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: brands
+      POSTGRES_USER: ${BRAND_DB_USER:?set BRAND_DB_USER in .env}
+      POSTGRES_PASSWORD: ${BRAND_DB_PASSWORD:?set BRAND_DB_PASSWORD in .env}
+    volumes:
+      - brand-db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  brand-service:
+    build: ./brand-service
+    image: brand-service:1.0.0
+    environment:
+      SERVER_PORT: 8081
+      COSMETICS_URL: http://cosmetic-service:8082
+      COMMANDLINE_ENABLED: "false"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://brand-db:5432/brands
+      SPRING_DATASOURCE_USERNAME: ${BRAND_DB_USER:?set BRAND_DB_USER in .env}
+      SPRING_DATASOURCE_PASSWORD: ${BRAND_DB_PASSWORD:?set BRAND_DB_PASSWORD in .env}
+      SPRING_DATASOURCE_DRIVERCLASSNAME: org.postgresql.Driver
+      SPRING_JPA_DATABASEPLATFORM: org.hibernate.dialect.PostgreSQLDialect
+      SPRING_H2_CONSOLE_ENABLED: "false"
+    expose:
+      - "8081"
+    depends_on:
+      brand-db:
+        condition: service_healthy
+
+  cosmetic-db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: cosmetics
+      POSTGRES_USER: ${COSMETIC_DB_USER:?set COSMETIC_DB_USER in .env}
+      POSTGRES_PASSWORD: ${COSMETIC_DB_PASSWORD:?set COSMETIC_DB_PASSWORD in .env}
+    volumes:
+      - cosmetic-db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  cosmetic-service:
+    build: ./cosmetic-service
+    image: cosmetic-service:1.0.0
+    environment:
+      SERVER_PORT: 8082
+      COMMANDLINE_ENABLED: "false"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://cosmetic-db:5432/cosmetics
+      SPRING_DATASOURCE_USERNAME: ${COSMETIC_DB_USER:?set COSMETIC_DB_USER in .env}
+      SPRING_DATASOURCE_PASSWORD: ${COSMETIC_DB_PASSWORD:?set COSMETIC_DB_PASSWORD in .env}
+      SPRING_DATASOURCE_DRIVERCLASSNAME: org.postgresql.Driver
+      SPRING_JPA_DATABASEPLATFORM: org.hibernate.dialect.PostgreSQLDialect
+      SPRING_H2_CONSOLE_ENABLED: "false"
+    expose:
+      - "8082"
+    depends_on:
+      cosmetic-db:
+        condition: service_healthy
+
+  gateway:
+    build: ./gateway
+    image: gateway-service:1.0.0
+    environment:
+      SERVER_PORT: 8080
+      BRANDS_URL: http://brand-service:8081
+      COSMETICS_URL: http://cosmetic-service:8082
+    ports:
+      - "8080:8080"
+    depends_on:
+      - brand-service
+      - cosmetic-service
+
+  frontend:
+    build: ./frontend
+    image: frontend-service:1.0.0
+    environment:
+      API_URL: http://gateway:8080
+    ports:
+      - "80:80"
+    depends_on:
+      - gateway
+
+volumes:
+  brand-db-data:
+  cosmetic-db-data:
