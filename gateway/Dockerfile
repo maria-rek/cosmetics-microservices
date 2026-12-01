@@ -7,8 +7,8 @@ LABEL org.opencontainers.image.description="API gateway"
 
 ENV VERSION="0.0.1-SNAPSHOT"
 ENV SERVER_PORT=8080
-ENV BRANDS_URL=http://brand-service:8081
-ENV COSMETICS_URL=http://cosmetic-service:8082
+ENV BRANDS_URL=lb://brand-service
+ENV COSMETICS_URL=lb://cosmetic-service
 
 EXPOSE 8080
 

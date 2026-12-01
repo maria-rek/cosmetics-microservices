@@ -7,7 +7,7 @@ LABEL org.opencontainers.image.description="Brand (category) service"
 
 ENV VERSION="0.0.1-SNAPSHOT"
 ENV SERVER_PORT=8081
-ENV COSMETICS_URL=http://cosmetic-service:8082
+ENV COSMETICS_URL=http://cosmetic-service
 ENV COMMANDLINE_ENABLED=false
 ENV SPRING_H2_CONSOLE_ENABLED=false
 
