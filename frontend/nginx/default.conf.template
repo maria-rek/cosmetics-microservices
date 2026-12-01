@@ -2,6 +2,8 @@ server {
     listen 80;
     server_tokens off;
 
+    resolver 127.0.0.11 valid=10s;
+
     location / {
         root /usr/share/nginx/html;
         index index.html;
@@ -9,6 +11,9 @@ server {
     }
 
     location /api/ {
-        proxy_pass ${API_URL};
+        # API_URL musi mieć postać scheme://host:port BEZ ścieżki i bez "/" na końcu:
+        # przy proxy_pass ze zmienną NGINX podmieniłby wtedy całą ścieżkę zapytania
+        set $api_url ${API_URL};
+        proxy_pass $api_url;
     }
 }
