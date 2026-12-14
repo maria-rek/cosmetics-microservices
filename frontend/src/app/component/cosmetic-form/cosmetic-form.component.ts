@@ -63,12 +63,19 @@ export class CosmeticFormComponent implements OnInit {
     this.service.putCosmetic(this.brandId, cosmeticId, this.cosmetic).subscribe({
       next: () => this.router.navigate(['/brands', this.brandId]),
       error: (error: HttpErrorResponse) => {
-        this.errorMessage =
-          error.status === 404
-            ? 'Brand not found.'
-            : 'Could not save the cosmetic. Check the entered data.';
+        this.errorMessage = this.saveErrorMessage(error.status);
         this.saving = false;
       },
     });
+  }
+
+  private saveErrorMessage(status: number): string {
+    if (status === 400) {
+      return 'Could not save the cosmetic. Check the entered data.';
+    }
+    if (status === 404) {
+      return 'Brand not found.';
+    }
+    return 'Could not save the cosmetic. Try again later.';
   }
 }
