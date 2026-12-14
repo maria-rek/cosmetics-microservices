@@ -1,3 +1,5 @@
+name: cosmetics-microservices
+
 services:
   consul:
     image: hashicorp/consul:1.22.5
