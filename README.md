@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/Maria-Rek/cosmetics-microservices/actions/workflows/build.yml/badge.svg)](https://github.com/Maria-Rek/cosmetics-microservices/actions/workflows/build.yml)
 
-A catalog of cosmetic brands and their products, split into microservices with Spring Boot and Spring Cloud, with an Angular frontend, all running in Docker Compose.
+A catalog of cosmetic brands and their products, split into microservices with an Angular frontend.
 
 I built it step by step during the Internet Services Architectures course at Gdańsk University of Technology, starting from a plain Java SE program. Each stage is kept as a git tag, listed in [Project history](#project-history).
 
@@ -17,15 +17,18 @@ flowchart LR
     browser([Browser]) --> frontend["frontend<br/>Angular + NGINX :80"]
     frontend -- "/api" --> gateway["gateway<br/>Spring Cloud Gateway :8080"]
     gateway --> brand["brand-service"]
-    gateway --> cosmetic1["cosmetic-service #1"]
-    gateway --> cosmetic2["cosmetic-service #2"]
+    gateway --> cosmetic1["cosmetic-service 1"]
+    gateway --> cosmetic2["cosmetic-service 2"]
     brand -- "brand events" --> cosmetic1
     brand -- "brand events" --> cosmetic2
     brand --> brandDb[("brand-db<br/>PostgreSQL")]
     cosmetic1 --> cosmeticDb[("cosmetic-db<br/>PostgreSQL")]
     cosmetic2 --> cosmeticDb
-    consul{{"Consul"}}
-    config["config-server"]
+    subgraph platform["discovery and configuration"]
+        consul{{"Consul"}}
+        config["config-server"]
+    end
+    gateway & brand & cosmetic1 & cosmetic2 -.-> platform
 ```
 
 NGINX serves the Angular app and forwards `/api` calls to the gateway. The gateway uses the load balancer to send them to `brand-service` or to one of the two `cosmetic-service` instances, which share one database.
@@ -62,8 +65,7 @@ The first build takes a few minutes, and after the containers start the services
 ## Things I ran into
 
 1. Two `cosmetic-service` instances starting at the same moment on an empty database both tried to create the Liquibase tables, and one of them crashed. It happened only in some starts, so one successful test was not enough to see it. Now the second instance waits until the first one is healthy, and the migrations always run once.
-2. Moving from H2 to PostgreSQL with data already in place. Hibernate had created the tables in an earlier stage, so the Liquibase changelogs first check whether a table exists or already has data.
-3. Containers running old code. The Dockerfiles used to copy jars from `target/`, so after switching branches it was easy to start the previous version. Each Dockerfile now builds the code itself.
+2. Containers running old code. The Dockerfiles used to copy jars from `target/`, so after switching branches it was easy to start the previous version. Each Dockerfile now builds the code itself.
 
 ## Project history
 
