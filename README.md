@@ -68,7 +68,7 @@ The backend tests run with `mvn verify` (JDK 25) and the frontend tests with `np
 ## Things I ran into
 
 1. Two `cosmetic-service` instances starting at the same moment on an empty database both tried to create the Liquibase tables, and one of them crashed. It happened only in some starts, so one successful test was not enough to see it. Now the second instance waits until the first one is healthy, and the migrations always run once.
-2. Containers running old code. The Dockerfiles used to copy jars from `target/`, so after switching branches it was easy to start the previous version. Each Dockerfile now builds the code itself.
+2. Containers sometimes ran old code. The Dockerfiles used to copy jars from `target/`, so after switching branches it was easy to start the previous version. Each Dockerfile now builds the code itself.
 
 ## Project history
 
