@@ -3,7 +3,15 @@
 }
 
 @if (cosmetic) {
-  <h2>{{ cosmetic.name }}</h2>
+  <div class="page-header">
+    <h2>{{ cosmetic.name }}</h2>
+    <a
+      class="button button-primary"
+      [routerLink]="['/brands', brandId, 'cosmetics', cosmetic.id, 'edit']"
+    >
+      Edit cosmetic
+    </a>
+  </div>
 
   <table>
     <tbody>
@@ -13,7 +21,7 @@
       </tr>
       <tr>
         <th>Price</th>
-        <td>{{ cosmetic.price }}</td>
+        <td>{{ cosmetic.price | number: '1.2-2' }}</td>
       </tr>
       <tr>
         <th>Volume</th>
@@ -25,8 +33,6 @@
       </tr>
     </tbody>
   </table>
-
-  <a [routerLink]="['/brands', brandId, 'cosmetics', cosmetic.id, 'edit']">Edit cosmetic</a>
 }
 
-<a [routerLink]="['/brands', brandId]">Back to brand</a>
+<a class="back" [routerLink]="['/brands', brandId]">← Back to brand</a>

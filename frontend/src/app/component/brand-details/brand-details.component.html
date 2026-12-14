@@ -3,7 +3,10 @@
 }
 
 @if (brand) {
-  <h2>{{ brand.name }}</h2>
+  <div class="page-header">
+    <h2>{{ brand.name }}</h2>
+    <a class="button button-primary" [routerLink]="['/brands', brand.id, 'edit']">Edit brand</a>
+  </div>
 
   <table>
     <tbody>
@@ -22,18 +25,19 @@
     </tbody>
   </table>
 
-  <a [routerLink]="['/brands', brand.id, 'edit']">Edit brand</a>
-
-  <h3>Cosmetics</h3>
+  <div class="section-header">
+    <h3>Cosmetics</h3>
+    <a class="button button-primary" [routerLink]="['/brands', id, 'cosmetics', 'new']">
+      Add cosmetic
+    </a>
+  </div>
 
   @if (errorMessage) {
     <p class="error">{{ errorMessage }}</p>
   }
 
-  <a [routerLink]="['/brands', id, 'cosmetics', 'new']">Add cosmetic</a>
-
   @if (cosmetics) {
-    <table>
+    <table class="list">
       <thead>
         <tr>
           <th>Name</th>
@@ -46,14 +50,16 @@
             <td>
               <a [routerLink]="['/brands', id, 'cosmetics', cosmetic.id]">{{ cosmetic.name }}</a>
             </td>
-            <td>
-              <a [routerLink]="['/brands', id, 'cosmetics', cosmetic.id, 'edit']">Edit</a>
-              <button (click)="onDelete(cosmetic.id, cosmetic.name)">Delete</button>
+            <td class="actions">
+              <a class="button" [routerLink]="['/brands', id, 'cosmetics', cosmetic.id, 'edit']">
+                Edit
+              </a>
+              <button class="danger" (click)="onDelete(cosmetic.id, cosmetic.name)">Delete</button>
             </td>
           </tr>
         } @empty {
           <tr>
-            <td colspan="2">No cosmetics</td>
+            <td class="empty" colspan="2">No cosmetics</td>
           </tr>
         }
       </tbody>
@@ -61,4 +67,4 @@
   }
 }
 
-<a routerLink="/brands">Back to brands</a>
+<a class="back" routerLink="/brands">← Back to brands</a>

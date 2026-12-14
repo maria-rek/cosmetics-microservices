@@ -5,32 +5,23 @@
 
 @kikomilano_id = df2a65ea-3e73-42c6-b2f6-dc7fd082ae01
 @fentybeauty_id = db73b192-140a-4150-b162-ea26017c3c37
-@inglot_id = d429cad9-6073-4b6d-9aed-07a67450f415
 @rarebeauty_id = 8f92aaee-09c0-43b7-a24f-9a0d175b8501
 @maybelline_id = a18ef792-6df5-4d33-8c41-e4c34d38c3c0
 
-@doubletouch_id = 528a7286-7e17-458c-98bb-4bc211fbfc90
-@hydralipgloss_id = 4cbc0162-19bf-4479-b449-6869f8acb5d4
-@eyelinergel_id = 12ee59be-3453-4043-8264-284a1cf48567
 @duraline_id = 59e74675-2253-4443-945d-8d3f27588cde
 @creamyline_id = b17b2fb3-8877-4cdb-ae05-5cbdc7a472cc
-@liquidblush_id = ebe4e72f-298d-42c6-ac73-19fb7551bf20
-@lighthighlighter_id = a4cd407b-ca81-45de-bdd3-f121e5a6a2aa
-@lipbutter_id = cad79f0d-53e2-42fd-903e-54740666157e
-@glossbomb_id = 25904751-b6b0-4030-ba28-95fd341ed310
-@blurringskintint_id = 63094be7-1242-463e-97bd-473db2e7ae82
 @youmist_id = 03df8e7e-8d4e-41aa-b6f6-a247b033c1f4
 
-### Wyświetl wszystkie marki
+### Get all brands
 GET {{host}}/api/brands
 
-### Wyświetl marke Kiko Milano
+### Get brand Kiko Milano
 GET {{host}}/api/brands/{{kikomilano_id}}
 
-### Wyświetl nieistniejący marke
+### Get non-existent brand
 GET {{host}}/api/brands/{{fake_id}}
 
-### Dodanie nowej marki
+### Create new brand
 PUT {{host}}/api/brands/{{newbrand_id}}
 Content-Type: application/json
 
@@ -40,10 +31,10 @@ Content-Type: application/json
   "country": "France"
 }
 
-###  Wyświetl nową marke
+### Get new brand
 GET {{host}}/api/brands/{{newbrand_id}}
 
-### Edycja istniejącej marki
+### Update existing brand
 PUT {{host}}/api/brands/{{kikomilano_id}}
 Content-Type: application/json
 
@@ -53,56 +44,56 @@ Content-Type: application/json
   "country": "Italy"
 }
 
-### Wyświetl edytowaną marke
+### Get updated brand
 GET {{host}}/api/brands/{{kikomilano_id}}
 
-### Usuń marke
+### Delete brand
 DELETE {{host}}/api/brands/{{fentybeauty_id}}
 
-### Wyświetl usuniętą marke
+### Get deleted brand
 GET {{host}}/api/brands/{{fentybeauty_id}}
 
-### Usuń nieistniejącą marke
+### Delete non-existent brand
 DELETE {{host}}/api/brands/{{fake_id}}
 
-### Wyświetl wszystkie kosmetyki
+### Get all cosmetics
 GET {{host}}/api/cosmetics
 
-### Wyświetlenie kosmetyków istniejącej marki
+### Get cosmetics of existing brand
 GET {{host}}/api/brands/{{rarebeauty_id}}/cosmetics
 
-### Wyświetlanie kosmetyków niesitniejącej marki
+### Get cosmetics of non-existent brand
 GET {{host}}/api/brands/{{fake_id}}/cosmetics
 
-### Wyświetlanie kosmetyków pustej marki
+### Get cosmetics of empty brand
 GET {{host}}/api/brands/{{newbrand_id}}/cosmetics
 
-### Wyświetl konkretnego kosmetyku
+### Get single cosmetic
 GET {{host}}/api/cosmetics/{{duraline_id}}
 
-### Wyświetl nieistniejący kosmetyk
+### Get non-existent cosmetic
 GET {{host}}/api/cosmetics/{{fake_id}}
 
-### Usuń kosmetyk
+### Delete cosmetic
 DELETE {{host}}/api/cosmetics/{{creamyline_id}}
 
-### Usuń nieistniejący kosmetyk
+### Delete non-existent cosmetic
 DELETE {{host}}/api/cosmetics/{{fake_id}}
 
-### Podgląd czy usunięto kosmetyk
+### Check that cosmetic was deleted
 GET {{host}}/api/cosmetics
 
-### Dodanie kosmetyku do istniejącej marki
+### Add cosmetic to existing brand
 PUT {{host}}/api/brands/{{kikomilano_id}}/cosmetics/{{newcosmetic_id}}
 Content-Type: application/json
 
 {
-    "name": "Fix Refreshing Mist",
-    "price": 51.60,
-    "volume": 70
+  "name": "Fix Refreshing Mist",
+  "price": 51.60,
+  "volume": 70
 }
 
-### Dodanie kosmetyku do nieistniejącej marki
+### Add cosmetic to non-existent brand
 PUT {{host}}/api/brands/{{fake_id}}/cosmetics/{{newcosmetic_id}}
 Content-Type: application/json
 
@@ -112,16 +103,16 @@ Content-Type: application/json
   "volume": 70
 }
 
-### Podgląd czy nowy kosmetyk został dodant
+### Check that new cosmetic was added
 GET {{host}}/api/cosmetics
 
-### Wyświetlanie kosmetyków z usuniętej marki
+### Get cosmetics of deleted brand
 GET {{host}}/api/brands/{{fentybeauty_id}}/cosmetics
 
-### Wyświetlanie kosmetyku, który był w usuniętej marce
+### Get cosmetic that belonged to deleted brand
 GET {{host}}/api/cosmetics/{{youmist_id}}
 
-### Dodanie marki ze złymi danymi
+### Create brand with invalid data
 PUT {{host}}/api/brands/{{newbrand_id}}
 Content-Type: application/json
 
@@ -131,7 +122,7 @@ Content-Type: application/json
   "country": ""
 }
 
-### Dodanie kosmetyku ze złymi danymi
+### Add cosmetic with invalid data
 PUT {{host}}/api/brands/{{kikomilano_id}}/cosmetics/{{newcosmetic_id}}
 Content-Type: application/json
 
@@ -141,7 +132,7 @@ Content-Type: application/json
   "volume": -70
 }
 
-### Dodanie marki gdy cosmetic-service nie działa
+### Create brand while cosmetic-service is down
 PUT {{host}}/api/brands/{{maybelline_id}}
 Content-Type: application/json
 
@@ -151,5 +142,5 @@ Content-Type: application/json
   "country": "United States"
 }
 
-### Wyświetl marke dodaną gdy cosmetic-service nie działał
+### Get brand created while cosmetic-service was down
 GET {{host}}/api/brands/{{maybelline_id}}

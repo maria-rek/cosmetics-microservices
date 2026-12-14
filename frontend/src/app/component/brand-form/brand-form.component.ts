@@ -14,7 +14,9 @@ import { PutBrandRequest } from '../../model/put-brand-request';
 export class BrandFormComponent implements OnInit {
   id: string | null = null;
 
-  brand: PutBrandRequest = { name: '', foundedYear: new Date().getFullYear(), country: '' };
+  readonly currentYear = new Date().getFullYear();
+
+  brand: PutBrandRequest = { name: '', foundedYear: this.currentYear, country: '' };
 
   saving = false;
 
@@ -55,10 +57,20 @@ export class BrandFormComponent implements OnInit {
     const id = this.id ?? crypto.randomUUID();
     this.service.putBrand(id, this.brand).subscribe({
       next: () => this.router.navigateByUrl('/brands'),
-      error: () => {
-        this.errorMessage = 'Could not save the brand. Check the entered data.';
+      error: (error: HttpErrorResponse) => {
+        this.errorMessage = this.saveErrorMessage(error.status);
         this.saving = false;
       },
     });
+  }
+
+  private saveErrorMessage(status: number): string {
+    if (status === 400) {
+      return 'Could not save the brand. Check the entered data.';
+    }
+    if (status === 503) {
+      return 'Could not save the brand because the cosmetic service is unavailable. Try again later.';
+    }
+    return 'Could not save the brand. Try again later.';
   }
 }

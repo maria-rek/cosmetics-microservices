@@ -1,0 +1,30 @@
+package io.github.mariarek.cosmetics.brand.service;
+
+import io.github.mariarek.cosmetics.brand.entity.Brand;
+import io.github.mariarek.cosmetics.brand.repository.BrandRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+import java.util.UUID;
+
+@Service
+public class BrandService {
+
+    private final BrandRepository brandRepository;
+
+    public BrandService(BrandRepository brandRepository) {
+        this.brandRepository = brandRepository;
+    }
+
+    public Optional<Brand> findById(UUID id) {
+        return brandRepository.findById(id);
+    }
+
+    public void save(Brand brand) {
+        brandRepository.save(brand);
+    }
+
+    public void delete(Brand brand) {
+        brandRepository.delete(brand);
+    }
+}

@@ -12,13 +12,13 @@
         "@schematics/angular:component": {
           "standalone": false,
           "type": "component",
-          "addTypeToClassName": false,
+          "addTypeToClassName": true,
           "changeDetection": "Eager"
         },
         "@schematics/angular:directive": {
           "standalone": false,
           "type": "directive",
-          "addTypeToClassName": false
+          "addTypeToClassName": true
         },
         "@schematics/angular:pipe": {
           "standalone": false,
@@ -26,7 +26,7 @@
         },
         "@schematics/angular:service": {
           "type": "service",
-          "addTypeToClassName": false
+          "addTypeToClassName": true
         },
         "@schematics/angular:guard": {
           "typeSeparator": "."
