@@ -12,6 +12,7 @@ import java.util.UUID;
 
 @Repository
 public class BrandEventRestRepository {
+
     private final RestTemplate restTemplate;
 
     public BrandEventRestRepository(RestTemplate restTemplate) {
@@ -22,7 +23,8 @@ public class BrandEventRestRepository {
         try {
             restTemplate.put("/api/brands/{id}", Map.of("name", name), id);
         } catch (ResourceAccessException | IllegalStateException e) {
-            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Cosmetic service unavailable");
+            // IllegalStateException means the load balancer found no running cosmetic-service instance.
+            throw cosmeticServiceUnavailable();
         }
     }
 
@@ -30,8 +32,13 @@ public class BrandEventRestRepository {
         try {
             restTemplate.delete("/api/brands/{id}", id);
         } catch (HttpClientErrorException.NotFound ignored) {
+            // cosmetic-service does not know this brand, so there is nothing to remove there.
         } catch (ResourceAccessException | IllegalStateException e) {
-            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Cosmetic service unavailable");
+            throw cosmeticServiceUnavailable();
         }
+    }
+
+    private static ResponseStatusException cosmeticServiceUnavailable() {
+        return new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Cosmetic service unavailable");
     }
 }

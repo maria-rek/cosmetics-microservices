@@ -15,7 +15,7 @@ import java.util.UUID;
 public class CosmeticDtoMapper {
     public GetCosmeticResponse toResponse(Cosmetic cosmetic) {
         GetCosmeticResponse.Brand brand = null;
-        if(cosmetic.getBrand() != null) {
+        if (cosmetic.getBrand() != null) {
             brand = new GetCosmeticResponse.Brand(cosmetic.getBrand().getId(),
                     cosmetic.getBrand().getName());
         }

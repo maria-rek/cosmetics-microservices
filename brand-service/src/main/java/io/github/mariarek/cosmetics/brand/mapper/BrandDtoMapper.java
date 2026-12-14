@@ -12,11 +12,13 @@ import java.util.UUID;
 
 @Component
 public class BrandDtoMapper {
+
     public GetBrandResponse toResponse(Brand brand) {
-        return new GetBrandResponse(brand.getId(),
-                                    brand.getName(),
-                                    brand.getFoundedYear(),
-                                    brand.getCountry());
+        return new GetBrandResponse(
+                brand.getId(),
+                brand.getName(),
+                brand.getFoundedYear(),
+                brand.getCountry());
     }
 
     public GetBrandsResponse toListResponse(List<Brand> brandsList) {
