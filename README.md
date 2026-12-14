@@ -1,5 +1,7 @@
 # Cosmetics Microservices
 
+[![Build](https://github.com/Maria-Rek/cosmetics-microservices/actions/workflows/build.yml/badge.svg)](https://github.com/Maria-Rek/cosmetics-microservices/actions/workflows/build.yml)
+
 A catalog of cosmetic brands and their products, built as a small microservice system with Spring Boot, Spring Cloud and Angular, and run entirely with Docker Compose.
 
 The project grew step by step during the Internet Services Architectures course at Gdańsk University of Technology: from a plain Java SE program to services with discovery, load balancing, database migrations and centralized configuration. Every stage is kept as a git tag (see [Project history](#project-history)).
@@ -38,26 +40,22 @@ flowchart LR
 | Microservices | Spring Cloud Gateway, Spring Cloud Consul, Spring Cloud LoadBalancer, Spring Cloud Config |
 | Database | PostgreSQL 18, Liquibase |
 | Frontend | Angular 22, TypeScript |
-| Infrastructure | Docker, Docker Compose, NGINX, Consul |
+| Infrastructure | Docker, Docker Compose, NGINX, Consul, GitHub Actions |
 
 ## Running locally
 
-Requirements: Docker, JDK 25 and Node.js.
+The only requirement is Docker: the services and the frontend are compiled inside the images.
 
 1. Create the `.env` file with database credentials:
    ```bash
    cp .env.example .env
    ```
    and fill in `BRAND_DB_USER`, `BRAND_DB_PASSWORD`, `COSMETIC_DB_USER` and `COSMETIC_DB_PASSWORD`.
-2. Build the services and the frontend:
-   ```bash
-   mvn clean package -DskipTests
-   cd frontend && npm ci && npm run build && cd ..
-   ```
-3. Start everything:
+2. Build and start everything:
    ```bash
    docker compose up -d --build
    ```
+   The first build takes a few minutes. After the containers start, give the services about a minute to register in Consul before opening the frontend.
 
 | Address | What it is |
 |---|---|
