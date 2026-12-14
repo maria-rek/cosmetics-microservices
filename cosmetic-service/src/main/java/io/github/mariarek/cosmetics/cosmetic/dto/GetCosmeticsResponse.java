@@ -1,7 +1,5 @@
 package io.github.mariarek.cosmetics.cosmetic.dto;
 
-import io.github.mariarek.cosmetics.cosmetic.entity.Cosmetic;
-
 import java.util.List;
 import java.util.UUID;
 
