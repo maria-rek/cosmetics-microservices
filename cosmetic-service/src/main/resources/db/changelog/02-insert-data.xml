@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="02" author="maria">
+        <!-- dane mogły już wstawić DataInitializer z labu 6 -->
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT COUNT(*) FROM brands</sqlCheck>
+        </preConditions>
+        <!-- marki: te same UUID co w brand-service -->
+        <insert tableName="brands">
+            <column name="id" value="df2a65ea-3e73-42c6-b2f6-dc7fd082ae01"/>
+            <column name="name" value="Kiko Milano"/>
+        </insert>
+        <insert tableName="brands">
+            <column name="id" value="d429cad9-6073-4b6d-9aed-07a67450f415"/>
+            <column name="name" value="Inglot"/>
+        </insert>
+        <insert tableName="brands">
+            <column name="id" value="8f92aaee-09c0-43b7-a24f-9a0d175b8501"/>
+            <column name="name" value="Rare Beauty"/>
+        </insert>
+        <insert tableName="brands">
+            <column name="id" value="db73b192-140a-4150-b162-ea26017c3c37"/>
+            <column name="name" value="Fenty Beauty"/>
+        </insert>
+
+        <!-- Kiko Milano -->
+        <insert tableName="cosmetics">
+            <column name="id" value="528a7286-7e17-458c-98bb-4bc211fbfc90"/>
+            <column name="name" value="Unlimited Double Touch"/>
+            <column name="price" valueNumeric="60.00"/>
+            <column name="volume" valueNumeric="6"/>
+            <column name="brands_id" value="df2a65ea-3e73-42c6-b2f6-dc7fd082ae01"/>
+        </insert>
+        <insert tableName="cosmetics">
+            <column name="id" value="4cbc0162-19bf-4479-b449-6869f8acb5d4"/>
+            <column name="name" value="3D Hydra Lipgloss"/>
+            <column name="price" valueNumeric="50.00"/>
+            <column name="volume" valueNumeric="6"/>
+            <column name="brands_id" value="df2a65ea-3e73-42c6-b2f6-dc7fd082ae01"/>
+        </insert>
+
+        <!-- Inglot -->
+        <insert tableName="cosmetics">
+            <column name="id" value="12ee59be-3453-4043-8264-284a1cf48567"/>
+            <column name="name" value="AMC Eyeliner Gel"/>
+            <column name="price" valueNumeric="45.00"/>
+            <column name="volume" valueNumeric="5"/>
+            <column name="brands_id" value="d429cad9-6073-4b6d-9aed-07a67450f415"/>
+        </insert>
+        <insert tableName="cosmetics">
+            <column name="id" value="59e74675-2253-4443-945d-8d3f27588cde"/>
+            <column name="name" value="Duraline"/>
+            <column name="price" valueNumeric="40.00"/>
+            <column name="volume" valueNumeric="9"/>
+            <column name="brands_id" value="d429cad9-6073-4b6d-9aed-07a67450f415"/>
+        </insert>
+        <insert tableName="cosmetics">
+            <column name="id" value="b17b2fb3-8877-4cdb-ae05-5cbdc7a472cc"/>
+            <column name="name" value="Creamy Line Eye Pencil"/>
+            <column name="price" valueNumeric="60.00"/>
+            <column name="volume" valueNumeric="1"/>
+            <column name="brands_id" value="d429cad9-6073-4b6d-9aed-07a67450f415"/>
+        </insert>
+
+        <!-- Rare Beauty -->
+        <insert tableName="cosmetics">
+            <column name="id" value="ebe4e72f-298d-42c6-ac73-19fb7551bf20"/>
+            <column name="name" value="Soft Pinch Liquid Blush"/>
+            <column name="price" valueNumeric="120.00"/>
+            <column name="volume" valueNumeric="7"/>
+            <column name="brands_id" value="8f92aaee-09c0-43b7-a24f-9a0d175b8501"/>
+        </insert>
+        <insert tableName="cosmetics">
+            <column name="id" value="a4cd407b-ca81-45de-bdd3-f121e5a6a2aa"/>
+            <column name="name" value="Positive Light Highlighter"/>
+            <column name="price" valueNumeric="130.00"/>
+            <column name="volume" valueNumeric="2"/>
+            <column name="brands_id" value="8f92aaee-09c0-43b7-a24f-9a0d175b8501"/>
+        </insert>
+        <insert tableName="cosmetics">
+            <column name="id" value="cad79f0d-53e2-42fd-903e-54740666157e"/>
+            <column name="name" value="Find Comfort Lip Butter"/>
+            <column name="price" valueNumeric="95.00"/>
+            <column name="volume" valueNumeric="4"/>
+            <column name="brands_id" value="8f92aaee-09c0-43b7-a24f-9a0d175b8501"/>
+        </insert>
+
+        <!-- Fenty Beauty -->
+        <insert tableName="cosmetics">
+            <column name="id" value="25904751-b6b0-4030-ba28-95fd341ed310"/>
+            <column name="name" value="Gloss Bomb"/>
+            <column name="price" valueNumeric="110.00"/>
+            <column name="volume" valueNumeric="2"/>
+            <column name="brands_id" value="db73b192-140a-4150-b162-ea26017c3c37"/>
+        </insert>
+        <insert tableName="cosmetics">
+            <column name="id" value="63094be7-1242-463e-97bd-473db2e7ae82"/>
+            <column name="name" value="Eaze Drop Blurring Skin Tint"/>
+            <column name="price" valueNumeric="160.00"/>
+            <column name="volume" valueNumeric="32"/>
+            <column name="brands_id" value="db73b192-140a-4150-b162-ea26017c3c37"/>
+        </insert>
+        <insert tableName="cosmetics">
+            <column name="id" value="03df8e7e-8d4e-41aa-b6f6-a247b033c1f4"/>
+            <column name="name" value="You Mist"/>
+            <column name="price" valueNumeric="135.00"/>
+            <column name="volume" valueNumeric="100"/>
+            <column name="brands_id" value="db73b192-140a-4150-b162-ea26017c3c37"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

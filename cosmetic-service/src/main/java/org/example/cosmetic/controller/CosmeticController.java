@@ -1,6 +1,7 @@
 package org.example.cosmetic.controller;
 
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.example.brand.entity.Brand;
 import org.example.brand.service.BrandService;
 import org.example.cosmetic.dto.GetCosmeticResponse;
@@ -9,6 +10,7 @@ import org.example.cosmetic.dto.PutCosmeticRequest;
 import org.example.cosmetic.entity.Cosmetic;
 import org.example.cosmetic.mapper.CosmeticDtoMapper;
 import org.example.cosmetic.service.CosmeticService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -17,26 +19,32 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@Slf4j
 @RestController
 @RequestMapping("/api")
 public class CosmeticController {
     private final CosmeticService cosmeticService;
     private final CosmeticDtoMapper cosmeticDtoMapper;
     private final BrandService brandService;
+    private final String instanceId;
 
-    public CosmeticController(CosmeticService cosmeticService, CosmeticDtoMapper cosmeticDtoMapper, BrandService brandService) {
+    public CosmeticController(CosmeticService cosmeticService, CosmeticDtoMapper cosmeticDtoMapper, BrandService brandService,
+                              @Value("${spring.cloud.consul.discovery.instance-id:${spring.application.name}-${server.port}}") String instanceId) {
         this.cosmeticService = cosmeticService;
         this.cosmeticDtoMapper = cosmeticDtoMapper;
         this.brandService = brandService;
+        this.instanceId = instanceId;
     }
 
     @GetMapping("/cosmetics")
     public GetCosmeticsResponse getAllCosmetics(){
+        log.info("{}: GET /api/cosmetics", instanceId);
         return cosmeticDtoMapper.toListResponse(cosmeticService.findAll());
     }
 
     @GetMapping("/cosmetics/{id}")
     public GetCosmeticResponse getCosmeticById(@PathVariable UUID id){
+        log.info("{}: GET /api/cosmetics/{}", instanceId, id);
         Optional<Cosmetic> cosmetic = cosmeticService.findCosmeticById(id);
         if(cosmetic.isEmpty()){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cosmetic not found");
@@ -47,6 +55,7 @@ public class CosmeticController {
     @DeleteMapping("/cosmetics/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteCosmeticById(@PathVariable UUID id){
+        log.info("{}: DELETE /api/cosmetics/{}", instanceId, id);
         Optional<Cosmetic> cosmetic = cosmeticService.findCosmeticById(id);
         if(cosmetic.isEmpty()){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cosmetic not found");
@@ -56,6 +65,7 @@ public class CosmeticController {
 
     @GetMapping("/brands/{brand_id}/cosmetics")
     public GetCosmeticsResponse getAllCosmeticsByBrand(@PathVariable UUID brand_id){
+        log.info("{}: GET /api/brands/{}/cosmetics", instanceId, brand_id);
         Optional<List<Cosmetic>> cosmetics = cosmeticService.findCosmeticsByBrandId(brand_id);
         if(cosmetics.isEmpty()){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Brand not found");
@@ -69,6 +79,7 @@ public class CosmeticController {
             @PathVariable UUID brand_id,
             @PathVariable UUID cosmetic_id,
             @Valid @RequestBody PutCosmeticRequest request){
+        log.info("{}: PUT /api/brands/{}/cosmetics/{}", instanceId, brand_id, cosmetic_id);
         Optional<Brand> brand_response = brandService.findById(brand_id);
         if(brand_response.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Brand not found");

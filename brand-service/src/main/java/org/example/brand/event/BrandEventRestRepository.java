@@ -21,7 +21,8 @@ public class BrandEventRestRepository {
     public void brandCreated(UUID id, String name) {
         try {
             restTemplate.put("/api/brands/{id}", Map.of("name", name), id);
-        } catch (ResourceAccessException e) {
+        } catch (ResourceAccessException | IllegalStateException e) {
+            // IllegalStateException: load balancer nie znalazł żadnej działającej instancji cosmetic-service
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Cosmetic service unavailable");
         }
     }
@@ -31,7 +32,7 @@ public class BrandEventRestRepository {
             restTemplate.delete("/api/brands/{id}", id);
         } catch (HttpClientErrorException.NotFound e) {
             // marki i tak nie ma w cosmetic-service, więc nie ma czego usuwać
-        } catch (ResourceAccessException e) {
+        } catch (ResourceAccessException | IllegalStateException e) {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Cosmetic service unavailable");
         }
     }

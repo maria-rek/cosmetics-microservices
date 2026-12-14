@@ -34,11 +34,6 @@ public class Brand implements Comparable<Brand>, Serializable {
     @OneToMany(mappedBy = "brand", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Cosmetic> cosmetics = new ArrayList<>();
 
-    public void addCosmetic(Cosmetic cosmetic){
-        this.cosmetics.add(cosmetic);
-        cosmetic.setBrand(this);
-    }
-
     @Override
     public int compareTo(Brand brand) {
         return this.getName().compareTo(brand.getName());

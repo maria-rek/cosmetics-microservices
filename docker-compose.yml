@@ -1,4 +1,29 @@
 services:
+  consul:
+    image: hashicorp/consul:1.22.5
+    ports:
+      - "127.0.0.1:8500:8500"
+
+  config-server:
+    build: ./config-server
+    image: config-server:1.0.0
+    restart: on-failure
+    environment:
+      SERVER_PORT: 8084
+      SPRING_CLOUD_CONSUL_HOST: consul
+      SPRING_CLOUD_CONSUL_DISCOVERY_PREFERIPADDRESS: "true"
+      SPRING_CLOUD_CONSUL_DISCOVERY_INSTANCEID: config-server-1
+    expose:
+      - "8084"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8084"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    depends_on:
+      consul:
+        condition: service_started
+
   brand-db:
     image: postgres:18.7
     environment:
@@ -16,19 +41,23 @@ services:
   brand-service:
     build: ./brand-service
     image: brand-service:1.0.0
+    restart: on-failure
     environment:
       SERVER_PORT: 8081
-      COSMETICS_URL: http://cosmetic-service:8082
+      COSMETICS_URL: http://cosmetic-service
       COMMANDLINE_ENABLED: "false"
-      SPRING_DATASOURCE_URL: jdbc:postgresql://brand-db:5432/brands
+      CONFIG_SERVER_URL: http://config-server:8084
+      SPRING_CLOUD_CONFIG_FAILFAST: "true"
       SPRING_DATASOURCE_USERNAME: ${BRAND_DB_USER:?set BRAND_DB_USER in .env}
       SPRING_DATASOURCE_PASSWORD: ${BRAND_DB_PASSWORD:?set BRAND_DB_PASSWORD in .env}
-      SPRING_DATASOURCE_DRIVERCLASSNAME: org.postgresql.Driver
-      SPRING_JPA_DATABASEPLATFORM: org.hibernate.dialect.PostgreSQLDialect
-      SPRING_H2_CONSOLE_ENABLED: "false"
+      SPRING_CLOUD_CONSUL_DISCOVERY_INSTANCEID: brand-service-1
     expose:
       - "8081"
     depends_on:
+      consul:
+        condition: service_started
+      config-server:
+        condition: service_healthy
       brand-db:
         condition: service_healthy
 
@@ -49,33 +78,76 @@ services:
   cosmetic-service:
     build: ./cosmetic-service
     image: cosmetic-service:1.0.0
+    restart: on-failure
     environment:
       SERVER_PORT: 8082
       COMMANDLINE_ENABLED: "false"
-      SPRING_DATASOURCE_URL: jdbc:postgresql://cosmetic-db:5432/cosmetics
+      CONFIG_SERVER_URL: http://config-server:8084
+      SPRING_CLOUD_CONFIG_FAILFAST: "true"
       SPRING_DATASOURCE_USERNAME: ${COSMETIC_DB_USER:?set COSMETIC_DB_USER in .env}
       SPRING_DATASOURCE_PASSWORD: ${COSMETIC_DB_PASSWORD:?set COSMETIC_DB_PASSWORD in .env}
-      SPRING_DATASOURCE_DRIVERCLASSNAME: org.postgresql.Driver
-      SPRING_JPA_DATABASEPLATFORM: org.hibernate.dialect.PostgreSQLDialect
-      SPRING_H2_CONSOLE_ENABLED: "false"
+      SPRING_CLOUD_CONSUL_DISCOVERY_INSTANCEID: cosmetic-service-1
+    expose:
+      - "8082"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8082"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    depends_on:
+      consul:
+        condition: service_started
+      config-server:
+        condition: service_healthy
+      cosmetic-db:
+        condition: service_healthy
+
+  cosmetic-service-2:
+    build: ./cosmetic-service
+    image: cosmetic-service:1.0.0
+    restart: on-failure
+    environment:
+      SERVER_PORT: 8082
+      COMMANDLINE_ENABLED: "false"
+      CONFIG_SERVER_URL: http://config-server:8084
+      SPRING_CLOUD_CONFIG_FAILFAST: "true"
+      SPRING_DATASOURCE_USERNAME: ${COSMETIC_DB_USER:?set COSMETIC_DB_USER in .env}
+      SPRING_DATASOURCE_PASSWORD: ${COSMETIC_DB_PASSWORD:?set COSMETIC_DB_PASSWORD in .env}
+      SPRING_CLOUD_CONSUL_DISCOVERY_INSTANCEID: cosmetic-service-2
     expose:
       - "8082"
     depends_on:
+      cosmetic-service:
+        condition: service_healthy
+      consul:
+        condition: service_started
+      config-server:
+        condition: service_healthy
       cosmetic-db:
         condition: service_healthy
 
   gateway:
     build: ./gateway
     image: gateway-service:1.0.0
+    restart: on-failure
     environment:
       SERVER_PORT: 8080
-      BRANDS_URL: http://brand-service:8081
-      COSMETICS_URL: http://cosmetic-service:8082
+      CONFIG_SERVER_URL: http://config-server:8084
+      SPRING_CLOUD_CONFIG_FAILFAST: "true"
+      SPRING_CLOUD_CONSUL_DISCOVERY_INSTANCEID: gateway-1
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     depends_on:
-      - brand-service
-      - cosmetic-service
+      consul:
+        condition: service_started
+      config-server:
+        condition: service_healthy
+      brand-service:
+        condition: service_started
+      cosmetic-service:
+        condition: service_started
+      cosmetic-service-2:
+        condition: service_started
 
   frontend:
     build: ./frontend
