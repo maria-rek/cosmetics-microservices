@@ -6,6 +6,7 @@ import io.github.mariarek.cosmetics.brand.entity.Brand;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.UUID;
 
 @Getter
@@ -25,7 +26,8 @@ public class Cosmetic implements Comparable<Cosmetic>, Serializable {
     @ToString.Exclude
     private UUID id = UUID.randomUUID();
     private String name;
-    private double price;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal price;
     private int volume;
 
     @ToString.Exclude
@@ -40,7 +42,7 @@ public class Cosmetic implements Comparable<Cosmetic>, Serializable {
 
         if(nameCompare != 0) return nameCompare;
 
-        int priceCompare = Double.compare(this.getPrice(), cosmetic.getPrice());
+        int priceCompare = this.getPrice().compareTo(cosmetic.getPrice());
 
         if(priceCompare != 0) return priceCompare;
 
