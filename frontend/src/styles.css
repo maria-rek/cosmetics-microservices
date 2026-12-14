@@ -149,6 +149,10 @@ button:disabled {
   color: var(--muted);
 }
 
+form {
+  margin-top: 20px;
+}
+
 .field {
   display: flex;
   flex-direction: column;
