@@ -7,7 +7,6 @@ LABEL org.opencontainers.image.description="Cosmetic (element) service"
 
 ENV VERSION="0.0.1-SNAPSHOT"
 ENV SERVER_PORT=8082
-ENV COMMANDLINE_ENABLED=false
 ENV SPRING_H2_CONSOLE_ENABLED=false
 
 EXPOSE 8082

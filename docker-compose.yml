@@ -45,7 +45,6 @@ services:
     environment:
       SERVER_PORT: 8081
       COSMETICS_URL: http://cosmetic-service
-      COMMANDLINE_ENABLED: "false"
       CONFIG_SERVER_URL: http://config-server:8084
       SPRING_CLOUD_CONFIG_FAILFAST: "true"
       SPRING_DATASOURCE_USERNAME: ${BRAND_DB_USER:?set BRAND_DB_USER in .env}
@@ -81,7 +80,6 @@ services:
     restart: on-failure
     environment:
       SERVER_PORT: 8082
-      COMMANDLINE_ENABLED: "false"
       CONFIG_SERVER_URL: http://config-server:8084
       SPRING_CLOUD_CONFIG_FAILFAST: "true"
       SPRING_DATASOURCE_USERNAME: ${COSMETIC_DB_USER:?set COSMETIC_DB_USER in .env}
@@ -108,7 +106,6 @@ services:
     restart: on-failure
     environment:
       SERVER_PORT: 8082
-      COMMANDLINE_ENABLED: "false"
       CONFIG_SERVER_URL: http://config-server:8084
       SPRING_CLOUD_CONFIG_FAILFAST: "true"
       SPRING_DATASOURCE_USERNAME: ${COSMETIC_DB_USER:?set COSMETIC_DB_USER in .env}
