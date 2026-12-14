@@ -1,5 +1,6 @@
 package org.example;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.gateway.route.RouteLocator;
@@ -14,20 +15,19 @@ public class GatewayApplication {
 	}
 
 	@Bean
-	public RouteLocator customRouteLocator(RouteLocatorBuilder builder) {
+	public RouteLocator customRouteLocator(
+			RouteLocatorBuilder builder,
+			@Value("${brands.url}") String brandsUrl,
+			@Value("${cosmetics.url}") String cosmeticsUrl) {
 		return builder
 				.routes()
 				.route("brand-service", r -> r
-						.host("localhost:8080")
-						.and()
 						.path("/api/brands", "/api/brands/*")
-						.uri("http://localhost:8081"))
+						.uri(brandsUrl))
 				.route("cosmetic-service", r -> r
-						.host("localhost:8080")
-						.and()
 						.path("/api/cosmetics", "/api/cosmetics/*",
 								"/api/brands/*/cosmetics", "/api/brands/*/cosmetics/*")
-						.uri("http://localhost:8082"))
+						.uri(cosmeticsUrl))
 				.build();
 	}
 
