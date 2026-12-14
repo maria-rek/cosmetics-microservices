@@ -17,23 +17,24 @@ flowchart LR
     browser([Browser]) --> frontend["frontend<br/>Angular + NGINX :80"]
     frontend -- "/api" --> gateway["gateway<br/>Spring Cloud Gateway :8080"]
     gateway --> brand["brand-service"]
-    gateway --> cosmetic1["cosmetic-service 1"]
-    gateway --> cosmetic2["cosmetic-service 2"]
-    brand -- "brand events" --> cosmetic1
-    brand -- "brand events" --> cosmetic2
+    gateway -- "load balanced" --> cosmetics
+    brand -- "brand events,<br/>load balanced" --> cosmetics
+    subgraph cosmetics["cosmetic-service"]
+        cosmetic1["instance 1"]
+        cosmetic2["instance 2"]
+    end
     brand --> brandDb[("brand-db<br/>PostgreSQL")]
-    cosmetic1 --> cosmeticDb[("cosmetic-db<br/>PostgreSQL")]
-    cosmetic2 --> cosmeticDb
+    cosmetics --> cosmeticDb[("cosmetic-db<br/>PostgreSQL")]
     subgraph platform["discovery and configuration"]
         consul{{"Consul"}}
         config["config-server"]
     end
-    gateway & brand & cosmetic1 & cosmetic2 -.-> platform
+    gateway & brand & cosmetics -.-> platform
 ```
 
 NGINX serves the Angular app and forwards `/api` calls to the gateway. The gateway uses the load balancer to send them to `brand-service` or to one of the two `cosmetic-service` instances, which share one database.
 
-When a brand is added or deleted, `brand-service` tells `cosmetic-service` about it over REST, so the cosmetics side keeps its own simplified copy of the brands. Every service registers in Consul and reads its settings, such as the database address, from the config server.
+When a brand is created, updated or deleted, `brand-service` tells `cosmetic-service` about it over REST, so the cosmetics side keeps its own simplified copy of the brands. Every service registers in Consul and reads its settings, such as the database address, from the config server.
 
 ## Running locally
 
@@ -49,7 +50,9 @@ Fill in the database users and passwords in `.env`, then:
 docker compose up -d --build
 ```
 
-The first build takes a few minutes, and after the containers start the services need about a minute to register in Consul. Then open http://localhost for the app and http://localhost:8500 for the Consul UI. The API is also available directly at http://localhost:8080/api, and [`request.http`](request.http) has example requests for every endpoint.
+The first build takes a few minutes, and after the containers start the services need about a minute to register in Consul. Then open http://localhost for the app and http://localhost:8500 for the Consul UI. The API is also available directly at http://localhost:8080/api/brands, and [`request.http`](request.http) has example requests for every endpoint.
+
+The backend tests run with `mvn verify` (JDK 25) and the frontend tests with `npm test` in `frontend/`.
 
 ## REST API
 
