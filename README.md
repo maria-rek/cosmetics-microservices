@@ -2,9 +2,11 @@
 
 [![Build](https://github.com/Maria-Rek/cosmetics-microservices/actions/workflows/build.yml/badge.svg)](https://github.com/Maria-Rek/cosmetics-microservices/actions/workflows/build.yml)
 
-A catalog of cosmetic brands and their products, built as a small microservice system with Spring Boot, Spring Cloud and Angular, and run entirely with Docker Compose.
+A catalog of cosmetic brands and their products, split into microservices with Spring Boot and Spring Cloud, with an Angular frontend, all running in Docker Compose.
 
-The project grew step by step during the Internet Services Architectures course at Gdańsk University of Technology: from a plain Java SE program to services with discovery, load balancing, database migrations and centralized configuration. Every stage is kept as a git tag (see [Project history](#project-history)).
+I built it step by step during the Internet Services Architectures course at Gdańsk University of Technology, starting from a plain Java SE program. Each stage is kept as a git tag, listed in [Project history](#project-history).
+
+Built with Java 25, Spring Boot 4, Spring Cloud (Gateway, Consul, LoadBalancer, Config), Spring Data JPA, Liquibase, PostgreSQL, Angular 22, Docker Compose and GitHub Actions.
 
 ## Architecture
 
@@ -24,46 +26,25 @@ flowchart LR
     config["config-server"]
 ```
 
-- **frontend**: Angular application served by NGINX, which proxies `/api` requests to the gateway.
-- **gateway**: Spring Cloud Gateway routing brand requests to `brand-service` and cosmetic requests to `cosmetic-service` through the load balancer (`lb://`).
-- **brand-service**: manages brands. When a brand is created or deleted, it notifies `cosmetic-service` through a load-balanced `RestTemplate`.
-- **cosmetic-service**: manages cosmetics and keeps a simplified copy of each brand. It runs in two instances that share one database, and every request is logged with the instance that handled it.
-- **Consul**: service discovery for all Spring services.
-- **config-server**: Spring Cloud Config server that provides database and discovery settings to the services.
-- **PostgreSQL**: a separate database with a named volume for each service. Tables and sample data are created by Liquibase.
+NGINX serves the Angular app and forwards `/api` calls to the gateway. The gateway uses the load balancer to send them to `brand-service` or to one of the two `cosmetic-service` instances, which share one database.
 
-## Tech stack
-
-| Area | Technologies |
-|---|---|
-| Backend | Java 25, Spring Boot 4.1, Spring Data JPA, Spring MVC, Lombok |
-| Microservices | Spring Cloud Gateway, Spring Cloud Consul, Spring Cloud LoadBalancer, Spring Cloud Config |
-| Database | PostgreSQL 18, Liquibase |
-| Frontend | Angular 22, TypeScript |
-| Infrastructure | Docker, Docker Compose, NGINX, Consul, GitHub Actions |
+When a brand is added or deleted, `brand-service` tells `cosmetic-service` about it over REST, so the cosmetics side keeps its own simplified copy of the brands. Every service registers in Consul and reads its settings, such as the database address, from the config server.
 
 ## Running locally
 
-The only requirement is Docker: the services and the frontend are compiled inside the images.
+You only need Docker. The services and the frontend are compiled inside the images.
 
-1. Create the `.env` file with database credentials:
-   ```bash
-   cp .env.example .env
-   ```
-   and fill in `BRAND_DB_USER`, `BRAND_DB_PASSWORD`, `COSMETIC_DB_USER` and `COSMETIC_DB_PASSWORD`.
-2. Build and start everything:
-   ```bash
-   docker compose up -d --build
-   ```
-   The first build takes a few minutes. After the containers start, give the services about a minute to register in Consul before opening the frontend.
+```bash
+cp .env.example .env
+```
 
-| Address | What it is |
-|---|---|
-| http://localhost | Angular frontend |
-| http://localhost:8080/api/brands | REST API through the gateway |
-| http://localhost:8500 | Consul UI with the registered services |
+Fill in the database users and passwords in `.env`, then:
 
-Example requests for every endpoint are in [`request.http`](request.http).
+```bash
+docker compose up -d --build
+```
+
+The first build takes a few minutes, and after the containers start the services need about a minute to register in Consul. Then open http://localhost for the app and http://localhost:8500 for the Consul UI. The API is also available directly at http://localhost:8080/api, and [`request.http`](request.http) has example requests for every endpoint.
 
 ## REST API
 
@@ -76,17 +57,11 @@ Example requests for every endpoint are in [`request.http`](request.http).
 | GET | `/api/cosmetics` | List all cosmetics |
 | GET, DELETE | `/api/cosmetics/{id}` | Get or delete a cosmetic |
 
-## Project structure
+## Things I ran into
 
-```
-brand-service/      brands, brand events, Liquibase changelogs
-cosmetic-service/   cosmetics and simplified brands, Liquibase changelogs
-gateway/            Spring Cloud Gateway routes
-config-server/      Spring Cloud Config server and service configuration
-frontend/           Angular application, NGINX configuration
-docker-compose.yml  the whole system with Consul and PostgreSQL
-request.http        example HTTP requests
-```
+1. Two `cosmetic-service` instances starting at the same moment on an empty database both tried to create the Liquibase tables, and one of them crashed. It happened only in some starts, so one successful test was not enough to see it. Now the second instance waits until the first one is healthy, and the migrations always run once.
+2. Moving from H2 to PostgreSQL with data already in place. Hibernate had created the tables in an earlier stage, so the Liquibase changelogs first check whether a table exists or already has data.
+3. Containers running old code. The Dockerfiles used to copy jars from `target/`, so after switching branches it was easy to start the previous version. Each Dockerfile now builds the code itself.
 
 ## Project history
 
