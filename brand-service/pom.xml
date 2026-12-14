@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>io.github.mariarek</groupId>
 	<artifactId>brand-service</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.0</version>
 	<name>brand-service</name>
 	<properties>
 		<java.version>25</java.version>

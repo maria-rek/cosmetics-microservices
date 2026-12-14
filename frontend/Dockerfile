@@ -14,10 +14,9 @@ FROM nginx:1.30.8
 
 LABEL org.opencontainers.image.title="frontend"
 LABEL org.opencontainers.image.authors="Maria Rek"
-LABEL org.opencontainers.image.version="0.0.1-SNAPSHOT"
-LABEL org.opencontainers.image.description="Frontend Application"
+LABEL org.opencontainers.image.version="1.0.0"
+LABEL org.opencontainers.image.description="Angular frontend"
 
-ENV VERSION="0.0.1-SNAPSHOT"
 ENV API_URL=http://gateway:8080
 
 EXPOSE 80

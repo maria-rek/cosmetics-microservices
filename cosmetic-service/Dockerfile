@@ -11,10 +11,10 @@ FROM eclipse-temurin:25.0.4.1_1-jre
 
 LABEL org.opencontainers.image.title="cosmetic-service"
 LABEL org.opencontainers.image.authors="Maria Rek"
-LABEL org.opencontainers.image.version="0.0.1-SNAPSHOT"
-LABEL org.opencontainers.image.description="Cosmetic (element) service"
+LABEL org.opencontainers.image.version="1.0.0"
+LABEL org.opencontainers.image.description="Cosmetic service"
 
-ENV VERSION="0.0.1-SNAPSHOT"
+ENV VERSION="1.0.0"
 ENV SERVER_PORT=8082
 ENV SPRING_H2_CONSOLE_ENABLED=false
 

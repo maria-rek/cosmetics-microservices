@@ -127,7 +127,7 @@ services:
 
   gateway:
     build: ./gateway
-    image: gateway-service:1.0.0
+    image: gateway:1.0.0
     restart: on-failure
     environment:
       SERVER_PORT: 8080
@@ -150,11 +150,11 @@ services:
 
   frontend:
     build: ./frontend
-    image: frontend-service:1.0.0
+    image: frontend:1.0.0
     environment:
       API_URL: http://gateway:8080
     ports:
-      - "80:80"
+      - "127.0.0.1:80:80"
     depends_on:
       - gateway
 
