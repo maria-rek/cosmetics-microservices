@@ -8,6 +8,8 @@ I built it step by step during the Internet Services Architectures course at Gda
 
 Built with Java 25, Spring Boot 4, Spring Cloud (Gateway, Consul, LoadBalancer, Config), Spring Data JPA, Liquibase, PostgreSQL, Angular 22, Docker Compose and GitHub Actions.
 
+![Brand details page with the brand's cosmetics](docs/screenshot.png)
+
 ## Architecture
 
 ```mermaid
