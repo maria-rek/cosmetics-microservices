@@ -7,7 +7,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 import { provideHttpClient } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
-import { App } from './app.component';
+import { AppComponent } from './app.component';
 import { BrandListComponent } from './component/brand-list/brand-list.component';
 import { BrandFormComponent } from './component/brand-form/brand-form.component';
 import { BrandDetailsComponent } from './component/brand-details/brand-details.component';
@@ -18,7 +18,7 @@ import { CosmeticService } from './service/cosmetic.service';
 
 @NgModule({
   declarations: [
-    App,
+    AppComponent,
     BrandListComponent,
     BrandFormComponent,
     BrandDetailsComponent,
@@ -33,6 +33,6 @@ import { CosmeticService } from './service/cosmetic.service';
     BrandService,
     CosmeticService,
   ],
-  bootstrap: [App],
+  bootstrap: [AppComponent],
 })
 export class AppModule {}

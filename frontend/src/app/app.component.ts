@@ -7,4 +7,4 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   styleUrl: './app.component.css',
   templateUrl: './app.component.html',
 })
-export class App {}
+export class AppComponent {}
