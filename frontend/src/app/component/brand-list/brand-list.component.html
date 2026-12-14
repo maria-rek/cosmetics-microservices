@@ -1,13 +1,14 @@
-<h2>Brands</h2>
+<div class="page-header">
+  <h2>Brands</h2>
+  <a class="button button-primary" routerLink="/brands/new">Add brand</a>
+</div>
 
 @if (errorMessage) {
   <p class="error">{{ errorMessage }}</p>
 }
 
-<a routerLink="/brands/new">Add brand</a>
-
 @if (brands) {
-  <table>
+  <table class="list">
     <thead>
       <tr>
         <th>Name</th>
@@ -20,14 +21,14 @@
           <td>
             <a [routerLink]="['/brands', brand.id]">{{ brand.name }}</a>
           </td>
-          <td>
-            <a [routerLink]="['/brands', brand.id, 'edit']">Edit</a>
-            <button (click)="onDelete(brand.id, brand.name)">Delete</button>
+          <td class="actions">
+            <a class="button" [routerLink]="['/brands', brand.id, 'edit']">Edit</a>
+            <button class="danger" (click)="onDelete(brand.id, brand.name)">Delete</button>
           </td>
         </tr>
       } @empty {
         <tr>
-          <td colspan="2">No brands</td>
+          <td class="empty" colspan="2">No brands</td>
         </tr>
       }
     </tbody>
