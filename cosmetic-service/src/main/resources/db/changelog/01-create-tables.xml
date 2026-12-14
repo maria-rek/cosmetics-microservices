@@ -6,7 +6,6 @@
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
     <changeSet id="01" author="maria">
-        <!-- tabele mogły już powstać w labie 6 (Hibernate ddl-auto=update) -->
         <preConditions onFail="MARK_RAN">
             <not>
                 <tableExists tableName="brands"/>

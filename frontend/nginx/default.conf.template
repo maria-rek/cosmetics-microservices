@@ -11,8 +11,6 @@ server {
     }
 
     location /api/ {
-        # API_URL musi mieć postać scheme://host:port BEZ ścieżki i bez "/" na końcu:
-        # przy proxy_pass ze zmienną NGINX podmieniłby wtedy całą ścieżkę zapytania
         set $api_url ${API_URL};
         proxy_pass $api_url;
     }

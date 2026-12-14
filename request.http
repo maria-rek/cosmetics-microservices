@@ -21,16 +21,16 @@
 @blurringskintint_id = 63094be7-1242-463e-97bd-473db2e7ae82
 @youmist_id = 03df8e7e-8d4e-41aa-b6f6-a247b033c1f4
 
-### Wyświetl wszystkie marki
+### Get all brands
 GET {{host}}/api/brands
 
-### Wyświetl marke Kiko Milano
+### Get brand Kiko Milano
 GET {{host}}/api/brands/{{kikomilano_id}}
 
-### Wyświetl nieistniejący marke
+### Get non-existent brand
 GET {{host}}/api/brands/{{fake_id}}
 
-### Dodanie nowej marki
+### Create new brand
 PUT {{host}}/api/brands/{{newbrand_id}}
 Content-Type: application/json
 
@@ -40,10 +40,10 @@ Content-Type: application/json
   "country": "France"
 }
 
-###  Wyświetl nową marke
+### Get new brand
 GET {{host}}/api/brands/{{newbrand_id}}
 
-### Edycja istniejącej marki
+### Update existing brand
 PUT {{host}}/api/brands/{{kikomilano_id}}
 Content-Type: application/json
 
@@ -53,46 +53,46 @@ Content-Type: application/json
   "country": "Italy"
 }
 
-### Wyświetl edytowaną marke
+### Get updated brand
 GET {{host}}/api/brands/{{kikomilano_id}}
 
-### Usuń marke
+### Delete brand
 DELETE {{host}}/api/brands/{{fentybeauty_id}}
 
-### Wyświetl usuniętą marke
+### Get deleted brand
 GET {{host}}/api/brands/{{fentybeauty_id}}
 
-### Usuń nieistniejącą marke
+### Delete non-existent brand
 DELETE {{host}}/api/brands/{{fake_id}}
 
-### Wyświetl wszystkie kosmetyki
+### Get all cosmetics
 GET {{host}}/api/cosmetics
 
-### Wyświetlenie kosmetyków istniejącej marki
+### Get cosmetics of existing brand
 GET {{host}}/api/brands/{{rarebeauty_id}}/cosmetics
 
-### Wyświetlanie kosmetyków niesitniejącej marki
+### Get cosmetics of non-existent brand
 GET {{host}}/api/brands/{{fake_id}}/cosmetics
 
-### Wyświetlanie kosmetyków pustej marki
+### Get cosmetics of empty brand
 GET {{host}}/api/brands/{{newbrand_id}}/cosmetics
 
-### Wyświetl konkretnego kosmetyku
+### Get single cosmetic
 GET {{host}}/api/cosmetics/{{duraline_id}}
 
-### Wyświetl nieistniejący kosmetyk
+### Get non-existent cosmetic
 GET {{host}}/api/cosmetics/{{fake_id}}
 
-### Usuń kosmetyk
+### Delete cosmetic
 DELETE {{host}}/api/cosmetics/{{creamyline_id}}
 
-### Usuń nieistniejący kosmetyk
+### Delete non-existent cosmetic
 DELETE {{host}}/api/cosmetics/{{fake_id}}
 
-### Podgląd czy usunięto kosmetyk
+### Check that cosmetic was deleted
 GET {{host}}/api/cosmetics
 
-### Dodanie kosmetyku do istniejącej marki
+### Add cosmetic to existing brand
 PUT {{host}}/api/brands/{{kikomilano_id}}/cosmetics/{{newcosmetic_id}}
 Content-Type: application/json
 
@@ -102,7 +102,7 @@ Content-Type: application/json
     "volume": 70
 }
 
-### Dodanie kosmetyku do nieistniejącej marki
+### Add cosmetic to non-existent brand
 PUT {{host}}/api/brands/{{fake_id}}/cosmetics/{{newcosmetic_id}}
 Content-Type: application/json
 
@@ -112,16 +112,16 @@ Content-Type: application/json
   "volume": 70
 }
 
-### Podgląd czy nowy kosmetyk został dodant
+### Check that new cosmetic was added
 GET {{host}}/api/cosmetics
 
-### Wyświetlanie kosmetyków z usuniętej marki
+### Get cosmetics of deleted brand
 GET {{host}}/api/brands/{{fentybeauty_id}}/cosmetics
 
-### Wyświetlanie kosmetyku, który był w usuniętej marce
+### Get cosmetic that belonged to deleted brand
 GET {{host}}/api/cosmetics/{{youmist_id}}
 
-### Dodanie marki ze złymi danymi
+### Create brand with invalid data
 PUT {{host}}/api/brands/{{newbrand_id}}
 Content-Type: application/json
 
@@ -131,7 +131,7 @@ Content-Type: application/json
   "country": ""
 }
 
-### Dodanie kosmetyku ze złymi danymi
+### Add cosmetic with invalid data
 PUT {{host}}/api/brands/{{kikomilano_id}}/cosmetics/{{newcosmetic_id}}
 Content-Type: application/json
 
@@ -141,7 +141,7 @@ Content-Type: application/json
   "volume": -70
 }
 
-### Dodanie marki gdy cosmetic-service nie działa
+### Create brand while cosmetic-service is down
 PUT {{host}}/api/brands/{{maybelline_id}}
 Content-Type: application/json
 
@@ -151,5 +151,5 @@ Content-Type: application/json
   "country": "United States"
 }
 
-### Wyświetl marke dodaną gdy cosmetic-service nie działał
+### Get brand created while cosmetic-service was down
 GET {{host}}/api/brands/{{maybelline_id}}
