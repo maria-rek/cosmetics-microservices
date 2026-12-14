@@ -14,7 +14,9 @@ import { PutBrandRequest } from '../../model/put-brand-request';
 export class BrandFormComponent implements OnInit {
   id: string | null = null;
 
-  brand: PutBrandRequest = { name: '', foundedYear: new Date().getFullYear(), country: '' };
+  readonly currentYear = new Date().getFullYear();
+
+  brand: PutBrandRequest = { name: '', foundedYear: this.currentYear, country: '' };
 
   saving = false;
 

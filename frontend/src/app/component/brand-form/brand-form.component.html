@@ -26,7 +26,7 @@
         [(ngModel)]="brand.foundedYear"
         required
         min="0"
-        max="2026"
+        [max]="currentYear"
       />
     </div>
     <div class="field">

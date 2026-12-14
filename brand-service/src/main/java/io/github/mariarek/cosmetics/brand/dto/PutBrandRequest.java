@@ -1,11 +1,13 @@
 package io.github.mariarek.cosmetics.brand.dto;
 
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+
+import java.time.Year;
 
 public record PutBrandRequest(
         @NotBlank String name,
-        @Min(0) @Max(2026) int foundedYear,
+        @NotNull @PastOrPresent Year foundedYear,
         @NotBlank String country) {
 }

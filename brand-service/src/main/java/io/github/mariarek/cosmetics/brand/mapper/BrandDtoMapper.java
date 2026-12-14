@@ -31,7 +31,7 @@ public class BrandDtoMapper {
         return Brand.builder()
                 .id(id)
                 .name(putBrandRequest.name())
-                .foundedYear(putBrandRequest.foundedYear())
+                .foundedYear(putBrandRequest.foundedYear().getValue())
                 .country(putBrandRequest.country())
                 .build();
     }
