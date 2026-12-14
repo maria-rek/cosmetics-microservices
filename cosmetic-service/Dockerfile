@@ -1,3 +1,12 @@
+FROM maven:3.9.16-eclipse-temurin-25 AS build
+
+WORKDIR /build
+
+COPY pom.xml .
+COPY src ./src
+
+RUN --mount=type=cache,target=/root/.m2 mvn -B -q package -DskipTests
+
 FROM eclipse-temurin:25.0.4.1_1-jre
 
 LABEL org.opencontainers.image.title="cosmetic-service"
@@ -13,7 +22,7 @@ EXPOSE 8082
 
 RUN useradd --system --no-create-home --shell /usr/sbin/nologin spring
 
-COPY target/cosmetic-service-${VERSION}.jar /opt/cosmetic-service/cosmetic-service.jar
+COPY --from=build /build/target/cosmetic-service-${VERSION}.jar /opt/cosmetic-service/cosmetic-service.jar
 
 USER spring
 

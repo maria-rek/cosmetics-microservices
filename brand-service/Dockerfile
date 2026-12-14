@@ -1,3 +1,12 @@
+FROM maven:3.9.16-eclipse-temurin-25 AS build
+
+WORKDIR /build
+
+COPY pom.xml .
+COPY src ./src
+
+RUN --mount=type=cache,target=/root/.m2 mvn -B -q package -DskipTests
+
 FROM eclipse-temurin:25.0.4.1_1-jre
 
 LABEL org.opencontainers.image.title="brand-service"
@@ -14,7 +23,7 @@ EXPOSE 8081
 
 RUN useradd --system --no-create-home --shell /usr/sbin/nologin spring
 
-COPY target/brand-service-${VERSION}.jar /opt/brand-service/brand-service.jar
+COPY --from=build /build/target/brand-service-${VERSION}.jar /opt/brand-service/brand-service.jar
 
 USER spring
 
