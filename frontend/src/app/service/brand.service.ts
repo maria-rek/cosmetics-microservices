@@ -17,11 +17,11 @@ export class BrandService {
     return this.http.get<GetBrandResponse>(`api/brands/${id}`);
   }
 
-  putBrand(id: string, request: PutBrandRequest): Observable<any> {
-    return this.http.put(`api/brands/${id}`, request);
+  putBrand(id: string, request: PutBrandRequest): Observable<void> {
+    return this.http.put<void>(`api/brands/${id}`, request);
   }
 
-  deleteBrand(id: string): Observable<any> {
-    return this.http.delete(`api/brands/${id}`);
+  deleteBrand(id: string): Observable<void> {
+    return this.http.delete<void>(`api/brands/${id}`);
   }
 }

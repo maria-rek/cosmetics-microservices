@@ -17,11 +17,11 @@ export class CosmeticService {
     return this.http.get<GetCosmeticResponse>(`api/cosmetics/${id}`);
   }
 
-  putCosmetic(brandId: string, cosmeticId: string, request: PutCosmeticRequest): Observable<any> {
-    return this.http.put(`api/brands/${brandId}/cosmetics/${cosmeticId}`, request);
+  putCosmetic(brandId: string, cosmeticId: string, request: PutCosmeticRequest): Observable<void> {
+    return this.http.put<void>(`api/brands/${brandId}/cosmetics/${cosmeticId}`, request);
   }
 
-  deleteCosmetic(id: string): Observable<any> {
-    return this.http.delete(`api/cosmetics/${id}`);
+  deleteCosmetic(id: string): Observable<void> {
+    return this.http.delete<void>(`api/cosmetics/${id}`);
   }
 }
