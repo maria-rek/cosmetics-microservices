@@ -132,7 +132,7 @@ Content-Type: application/json
   "volume": -70
 }
 
-### Create brand while cosmetic-service is down
+### Create brand while cosmetic-service is stopped (expect 503)
 PUT {{host}}/api/brands/{{maybelline_id}}
 Content-Type: application/json
 
@@ -142,5 +142,5 @@ Content-Type: application/json
   "country": "United States"
 }
 
-### Get brand created while cosmetic-service was down
+### Check that the brand was not created (expect 404)
 GET {{host}}/api/brands/{{maybelline_id}}

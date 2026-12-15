@@ -36,6 +36,8 @@ NGINX serves the Angular app and forwards `/api` calls to the gateway. The gatew
 
 When a brand is created, updated or deleted, `brand-service` tells `cosmetic-service` about it over REST, so the cosmetics side keeps its own simplified copy of the brands. Every service registers in Consul and reads its settings, such as the database address, from the config server.
 
+If `cosmetic-service` is down, the brand request fails with 503 and nothing changes. The two services do not share a transaction, though, so if `brand-service` fails to save after `cosmetic-service` has already been notified, the two copies can get out of sync. An outbox table or a message broker would solve that.
+
 ## Running locally
 
 You only need Docker. The services and the frontend are compiled inside the images.
